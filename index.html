@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cửa hàng Hoa TIẾN ĐẠT</title>
+<style>
+    body { font-family: Arial; margin: 0; background: #fff7f0; }
+    header { background:#ff6f61; color:white; padding:20px; text-align:center; }
+    nav { background:#ff9472; text-align:center; padding:10px 0; }
+    nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+    nav a:hover { text-decoration: underline; }
+    .slideshow-container { position: relative; max-width:1000px; margin:20px auto; border-radius:10px; overflow:hidden; }
+    .slide { display:none; width:100%; }
+    .slide img { width:100%; height:400px; object-fit:cover; }
+    .section { padding:50px 20px; text-align:center; }
+    .section h2 { color:#ff6f61; font-size:28px; margin-bottom:30px; }
+    .products { display:flex; flex-wrap:wrap; justify-content:center; }
+    .product-card { background:white; border:1px solid #ddd; border-radius:10px; margin:15px; width:250px; box-shadow:0px 4px 8px rgba(0,0,0,0.1); transition:transform 0.2s; position:relative; }
+    .product-card:hover { transform: scale(1.05); }
+    .product-card img { width:100%; height:200px; object-fit:cover; }
+    .product-card h3 { margin:15px 0 5px 0; color:#ff6f61; }
+    .product-card p { padding:0 15px 5px 15px; color:#555; }
+    .product-card button { background:#ff6f61; border:none; color:white; padding:10px; margin:10px 15px; border-radius:5px; cursor:pointer; width:calc(100% - 30px); font-weight:bold; }
+    .product-card button:hover { background:#ff9472; }
+    .cart { position:fixed; top:20px; right:20px; background:#ff6f61; color:white; padding:15px; border-radius:10px; z-index:10; cursor:pointer; }
+    .cart:hover { background:#ff9472; }
+    footer { background:#ff6f61; color:white; text-align:center; padding:20px 0; }
+    footer a { color:white; text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Cửa hàng Hoa TIẾN ĐẠT </h1>
+</header>
+
+<nav>
+    <a href="#gioithieu">Giới thiệu</a>
+    <a href="#hoatuoi">Hoa tươi</a>
+    <a href="#bohoa">Bó hoa quà tặng</a>
+    <a href="#hosukien">Hoa sự kiện</a>
+    <a href="#langhoa">Lẵng hoa cao cấp</a>
+    <a href="#phukien">Trang trí & phụ kiện</a>
+    <a href="#lienhe">Liên hệ</a>
+</nav>
+
+<div class="cart" id="cart">Giỏ hàng: 99+ sp - 1.000.000₫</div>
+
+<!-- Slideshow -->
+<div class="slideshow-container">
+    <div class="slide"><img src="https://images.unsplash.com/photo-1599785209707-7ee8b1d78507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1000" alt="Hoa nổi bật 1"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1560785497-9c234b0f1f62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1000" alt="Hoa nổi bật 2"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1601758123927-5d1c26df5a0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1000" alt="Hoa nổi bật 3"></div>
+</div>
+
+<section id="gioithieu" class="section">
+    <h2>Giới thiệu cửa hàng</h2>
+    <p>Cửa hàng Hoa TIẾN ĐẠT cung cấp hoa tươi, bó hoa, lẵng hoa và phụ kiện trang trí. Giao hàng nhanh, chất lượng đảm bảo.</p>
+</section>
+
+<!-- Hoa tươi -->
+<section id="hoatuoi" class="section">
+    <h2>Hoa tươi</h2>
+    <div class="products">
+        <div class="product-card" data-name="Hoa hồng đỏ" data-price="200000">
+            <img src="https://images.unsplash.com/photo-1599785209707-7ee8b1d78507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Hoa hồng đỏ</h3>
+            <p>Giá: 200.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+        <div class="product-card" data-name="Hoa lan" data-price="250000">
+            <img src="https://images.unsplash.com/photo-1601758123927-5d1c26df5a0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Hoa lan</h3>
+            <p>Giá: 250.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</section>
+
+<!-- Bó hoa quà tặng -->
+<section id="bohoa" class="section">
+    <h2>Bó hoa quà tặng</h2>
+    <div class="products">
+        <div class="product-card" data-name="Bó hoa Valentine" data-price="300000">
+            <img src="https://images.unsplash.com/photo-1589139855630-93065d4efcf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Bó hoa Valentine</h3>
+            <p>Giá: 300.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+        <div class="product-card" data-name="Bó hoa sinh nhật" data-price="220000">
+            <img src="https://images.unsplash.com/photo-1558697851-963d17ef537f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Bó hoa sinh nhật</h3>
+            <p>Giá: 220.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</section>
+
+<!-- Hoa sự kiện -->
+<section id="hosukien" class="section">
+    <h2>Hoa sự kiện</h2>
+    <div class="products">
+        <div class="product-card" data-name="Hoa khai trương" data-price="500000">
+            <img src="https://images.unsplash.com/photo-1590558723720-d9ff4f44f03d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Hoa khai trương</h3>
+            <p>Giá: 500.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</section>
+
+<!-- Lẵng hoa cao cấp -->
+<section id="langhoa" class="section">
+    <h2>Lẵng hoa cao cấp</h2>
+    <div class="products">
+        <div class="product-card" data-name="Lẵng hoa VIP" data-price="1000000">
+            <img src="https://images.unsplash.com/photo-1620707989913-bcf2b1c684f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Lẵng hoa VIP</h3>
+            <p>Giá: 1.000.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</section>
+
+<!-- Trang trí & phụ kiện -->
+<section id="phukien" class="section">
+    <h2>Trang trí & phụ kiện</h2>
+    <div class="products">
+        <div class="product-card" data-name="Giỏ hoa đẹp" data-price="150000">
+            <img src="https://images.unsplash.com/photo-1600180758898-cb016be4b0c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400">
+            <h3>Giỏ hoa đẹp</h3>
+            <p>Giá: 150.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</section>
+
+<section id="lienhe" class="section">
+    <h2>Liên hệ</h2>
+    <p>Email: <a href="mailto:abcflowers@example.com">dat52572@gmail.com</a></p>
+    <p>Điện thoại: 0989674187</p>
+    <p>Địa chỉ: THÔN KHÁNH XUÂN,XÃ HÙNG ĐỨC,TỈNH TUYÊN QUANG </p>
+</section>
+
+<footer>
+     <p>&copy; 2025 Cửa hàng Hoa TIẾN ĐẠT.</p>
+</footer>
+
+<script>
+    // Slideshow
+    let slideIndex = 0;
+    function showSlides() {
+        let slides = document.getElementsByClassName("slide");
+        for (let i=0;i<slides.length;i++){slides[i].style.display="none";}
+        slideIndex++;
+        if(slideIndex>slides.length){slideIndex=1;}
+        slides[slideIndex-1].style.display="block";
+        setTimeout(showSlides,3000);
+    }
+    showSlides();
+
+    // Giỏ hàng
+    let cart=[];
+    function addToCart(button){
+        const card=button.parentElement;
+        const name=card.getAttribute("data-name");
+        const price=parseInt(card.getAttribute("data-price"));
+        cart.push({name,price});
+        updateCart();
+    }
+    function updateCart(){
+        let total=0;
+        cart.forEach(item=>total+=item.price);
+        document.getElementById("cart").innerText=`Giỏ hàng: ${cart.length} sp - ${total.toLocaleString()}₫`;
+    }
+</script>
+<section id="combo" class="section">
+    <h2>Combo & Gift Set</h2>
+    <div class="products">
+        <div class="product-card" data-name="Combo Hoa + Socola" data-price="400000">
+            <img src="https://images.unsplash.com/photo-1602810317634-9dc2b7b07d44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Combo Hoa + Socola">
+            <h3>Combo Hoa + Socola</h3>
+            <p>Giá: 400.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+        <div class="product-card" data-name="Combo Hoa + Gấu Bông" data-price="450000">
+            <img src="https://images.unsplash.com/photo-1600180758898-cb016be4b0c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Combo Hoa + Gấu Bông">
+            <h3>Combo Hoa + Gấu Bông</h3>
+            <p>Giá: 450.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+        <div class="product-card" data-name="Gift Set Sinh Nhật" data-price="500000">
+            <img src="https://images.unsplash.com/photo-1611605693656-01f0205b2581?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Gift Set Sinh Nhật">
+            <h3>Gift Set Sinh Nhật</h3>
+            <p>Giá: 500.000₫</p>
+            <button onclick="addToCart(this)">Thêm vào giỏ</button>
+        </div>
+    </div>
+    <section id="filter" class="section">
+    <h2>Chọn danh mục sản phẩm</h2>
+    <div>
+        <button onclick="filterCategory('all')">Tất cả</button>
+        <button onclick="filterCategory('hoatuoi')">Hoa tươi</button>
+        <button onclick="filterCategory('bohoa')">Bó hoa quà tặng</button>
+        <button onclick="filterCategory('hosukien')">Hoa sự kiện</button>
+        <button onclick="filterCategory('langhoa')">Lẵng hoa cao cấp</button>
+        <button onclick="filterCategory('phukien')">Trang trí & phụ kiện</button>
+        <button onclick="filterCategory('combo')">Combo & Gift Set</button>
+    </div>
+</section>
+
+<style>
+    #filter button {
+        background-color: #ff6f61;
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        margin: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    #filter button:hover {
+        background-color: #ff9472;
+    }
+</style>
+
+<script>
+function filterCategory(category) {
+    const sections = ['hoatuoi','bohoa','hosukien','langhoa','phukien','combo'];
+    sections.forEach(sec => {
+        const section = document.getElementById(sec);
+        if(category === 'all' || category === sec) {
+            section.style.display = 'block';
+        } else {
+            section.style.display = 'none';
+        }
+    });
+}
+
+</script>
+<section id="khuyenmai" class="section">
+  <h2>Khuyến mãi & Ưu đãi</h2>
+  <div class="products">
+    <div class="product-card" data-name="Bó hoa giảm giá" data-price="150000">
+      <img src="https://images.unsplash.com/photo-1599785209707-7ee8b1d78507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Bó hoa giảm giá">
+      <h3>Bó hoa giảm giá</h3>
+      <p>Giá: 150.000₫ (Giảm 25%)</p>
+      <button onclick="addToCart(this)">Thêm vào giỏ</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Đánh giá & Feedback khách hàng -->
+<section id="feedback" class="section">
+  <h2>Đánh giá khách hàng</h2>
+  <div style="max-width:700px; margin:auto; text-align:left;">
+    <p>⭐⭐⭐⭐⭐ "Hoa tươi, giao nhanh, dịch vụ tuyệt vời!" – Nguyễn Van A</p>
+    <p>⭐⭐⭐⭐⭐ "Bó hoa sinh nhật đẹp, người nhận rất thích." – Trần Văn B</p>
+  </div>
+</section>
+
+<!-- Dịch vụ giao hàng & Hỗ trợ -->
+<section id="dichvu" class="section">
+  <h2>Dịch vụ & Hỗ trợ khách hàng</h2>
+  <ul style="max-width:700px; margin:auto; text-align:left; padding-left:20px;">
+    <li>Giao hàng nhanh trong 2-4 giờ khu vựcTUYÊN QUANG</li>
+    <li>Thanh toán COD hoặc chuyển khoản</li>
+    <li>Hotline hỗ trợ: 0989674187</li>
+    <li>FAQ: <a href="#lienhe">Xem chi tiết</a></li>
+  </ul>
+</section>
+
+
+</body>
+</html>
